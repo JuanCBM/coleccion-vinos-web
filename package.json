@@ -3,10 +3,14 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "images": "node scripts/optimize-images.mjs",
+    "prestart": "npm run images",
     "start": "ng serve",
+    "prebuild": "npm run images",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "prebuild:gh-pages": "npm run images",
     "build:gh-pages": "ng build --configuration production --base-href=/coleccion-vinos-web/",
     "postbuild:gh-pages": "node -e \"require('fs').writeFileSync('dist/coleccion-vinos-web/browser/.nojekyll', '')\"",
     "deploy:gh-pages": "npx angular-cli-ghpages --dir=dist/coleccion-vinos-web/browser --no-silent"
@@ -14,6 +18,7 @@
   "private": true,
   "dependencies": {
     "@angular/animations": "^19.2.14",
+    "@angular/cdk": "^19.2.0",
     "@angular/common": "^19.2.0",
     "@angular/compiler": "^19.2.0",
     "@angular/core": "^19.2.0",
@@ -24,7 +29,6 @@
     "@angular/platform-server": "^19.2.0",
     "@angular/router": "^19.2.0",
     "@angular/ssr": "^19.2.9",
-    "@angular/cdk": "^19.2.0",
     "express": "^4.18.2",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
@@ -43,6 +47,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "sharp": "^0.35.6",
     "typescript": "~5.7.2"
   }
 }

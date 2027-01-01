@@ -2,39 +2,40 @@
   <table mat-table [dataSource]="dataSource" class="wine-table">
     <!-- Name Column -->
     <ng-container matColumnDef="name">
-      <th mat-header-cell *matHeaderCellDef style="text-align: center;">Nombre</th>
-      <td mat-cell *matCellDef="let wine" style="text-align: center;">{{ wine.name }}</td>
+      <th mat-header-cell *matHeaderCellDef>Nombre</th>
+      <td mat-cell *matCellDef="let wine">{{ wine.name }}</td>
     </ng-container>
 
     <!-- Year Column -->
     <ng-container matColumnDef="year">
-      <th mat-header-cell *matHeaderCellDef style="text-align: center;">A&ntilde;o</th>
-      <td mat-cell *matCellDef="let wine" style="text-align: center;">{{ wine.year === 0 ? '-' : wine.year }}</td>
+      <th mat-header-cell *matHeaderCellDef>A&ntilde;o</th>
+      <td mat-cell *matCellDef="let wine">{{ wine.year || '-' }}</td>
     </ng-container>
 
     <!-- Bottles Column -->
     <ng-container matColumnDef="bottles">
-      <th mat-header-cell *matHeaderCellDef style="text-align: center;">Número de Botellas</th>
-      <td mat-cell *matCellDef="let wine" style="text-align: center;">{{ wine.bottles }}</td>
+      <th mat-header-cell *matHeaderCellDef>Número de Botellas</th>
+      <td mat-cell *matCellDef="let wine">{{ wine.bottles }}<span class="bottles-unit"> {{ wine.bottles === 1 ? 'botella' : 'botellas' }}</span></td>
     </ng-container>
 
     <!-- Image Column -->
     <ng-container matColumnDef="image">
-      <th mat-header-cell *matHeaderCellDef style="text-align: center;">Im&aacute;genes</th>
-      <td mat-cell *matCellDef="let wine" (click)="openImageSlider(wine)" class="image-cell" style="text-align: center;">
-        <img *ngIf="wine.images && wine.images.length > 0"
-             [src]="wine.images[0]"
-             alt="{{ wine.name }}"
-             class="wine-thumbnail" />
-        <span *ngIf="!wine.images || wine.images.length === 0">Sin imagen</span>
+      <th mat-header-cell *matHeaderCellDef>Im&aacute;genes</th>
+      <td mat-cell *matCellDef="let wine">
+        <!-- El clic sube hasta la fila, que abre el visor -->
+        <button *ngIf="wine.thumbnail; else noImage" type="button" class="thumbnail-button"
+                [attr.aria-label]="'Ver fotos de ' + wine.name">
+          <img [src]="wine.thumbnail" alt="" width="48" height="64" decoding="async" class="wine-thumbnail" />
+        </button>
+        <ng-template #noImage>Sin imagen</ng-template>
       </td>
     </ng-container>
 
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="wine-row" (click)="openImageSlider(row)"></tr>
   </table>
 
   <div class="paginator-container">
-    <mat-paginator [pageSize]="10" [pageSizeOptions]="[10]" showFirstLastButtons aria-label="Paginador de vinos"></mat-paginator>
+    <mat-paginator [pageSize]="10" hidePageSize (page)="scrollToTop()" showFirstLastButtons aria-label="Paginador de vinos"></mat-paginator>
   </div>
 </div>

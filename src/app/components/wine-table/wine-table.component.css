@@ -1,13 +1,17 @@
-/* Estilo profesional para la tabla de vinos */
+:host {
+  display: block;
+  scroll-margin-top: 88px; /* alto de la cabecera fija */
+}
+
 .wine-table-container {
+  box-sizing: border-box;
   width: 100%;
-  max-width: 900px;
-  margin: 40px auto 0 auto;
+  max-width: 932px;
+  margin: 0 auto;
+  padding: 24px 16px;
   background: #fff;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  padding: 24px 16px 32px 16px;
-  font-size: 1.13rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .wine-table {
@@ -18,12 +22,13 @@
   border-radius: 8px;
   overflow: hidden;
   font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
-  font-size: 1.12rem;
 }
 
-.wine-table th, .wine-table td {
+.wine-table th,
+.wine-table td {
   padding: 12px 8px;
   font-size: 1rem;
+  text-align: center;
   border-bottom: 1.5px solid #e0e0e0;
 }
 
@@ -32,134 +37,204 @@
   color: #f8f8f8;
   font-weight: 700;
   letter-spacing: 0.7px;
-  border-bottom: 2.5px solid #bdbdbd;
-  text-align: center;
   text-transform: uppercase;
+  border-bottom: 2.5px solid #bdbdbd;
 }
 
 .wine-table td {
-  text-align: center;
   color: #3a3a4a;
+  font-variant-numeric: tabular-nums;
 }
 
-.wine-table tr:nth-child(even) td {
+.wine-row {
+  cursor: pointer;
+}
+
+.wine-table .wine-row:nth-child(even) td {
   background: #f8f8fc;
 }
 
-.wine-table tr:hover td {
-  background: #e6e6f7;
-  transition: background 0.18s;
+@media (hover: hover) {
+  .wine-table .wine-row:hover td {
+    background: #e6e6f7;
+    transition: background 0.18s;
+  }
 }
 
-.image-cell {
+.thumbnail-button {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
   cursor: pointer;
-  text-align: center;
+}
+
+.thumbnail-button:focus-visible {
+  outline: 3px solid #6d184e;
+  outline-offset: 2px;
 }
 
 .wine-thumbnail {
-  max-width: 60px;
-  max-height: 60px;
+  display: block;
+  box-sizing: border-box;
+  width: 48px;
+  height: 64px;
   object-fit: cover;
   border-radius: 6px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
   border: 1.5px solid #e0e0e0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
 }
 
-/* TÌtulo principal */
-.page-title {
-  font-family: 'Playfair Display', 'Georgia', serif;
-  font-size: 2.6rem;
-  color: #6d184e;
-  text-align: center;
-  margin-top: 36px;
-  margin-bottom: 0.5rem;
-  letter-spacing: 1.5px;
-  font-weight: 700;
-}
-
-.page-subtitle {
-  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
-  font-size: 1.25rem;
-  color: #4b4b5a;
-  text-align: center;
-  margin-bottom: 32px;
-  font-weight: 400;
-  letter-spacing: 0.5px;
+.bottles-unit {
+  display: none;
 }
 
 .paginator-container {
   display: flex;
   justify-content: center;
   margin-top: 24px;
-  margin-bottom: 8px;
   background: #f5f5fa;
   border-radius: 8px;
-  padding: 12px 0;
 }
 
-.mat-paginator {
+.paginator-container mat-paginator {
+  background: transparent;
   color: #22223b;
 }
 
-.mat-mdc-paginator-touch-target {
-  border-radius: 6px !important;
-  background: #f5f5fa !important;
-  margin: 0 4px !important;
-  padding: 4px 8px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-width: 48px !important;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+/* √Årea t√°ctil m√≠nima de 44px */
+:host ::ng-deep .mat-mdc-paginator .mat-mdc-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
 }
 
-:host ::ng-deep .mat-mdc-select-value {
-  padding-left: 10px !important;
+:host ::ng-deep .mat-mdc-paginator .mat-mdc-icon-button[disabled] {
+  opacity: 0.3;
 }
 
-:host ::ng-deep .mat-mdc-select-arrow-wrapper {
-  padding-right: 5px !important;
-}
-
-/* TraducciÛn completa del paginador de Angular Material */
-.mat-paginator-page-size-label {
-  font-size: 1rem;
-  margin-right: 6px;
-}
-.mat-paginator-page-size-label::after {
-  content: ' elementos por p·gina';
-  font-size: 0.95rem;
-  color: #22223b;
-}
-.mat-paginator-range-label {
-  font-size: 1rem;
-}
-.mat-paginator-navigation-previous .mat-paginator-icon {
-  /* Flecha previa */
-}
-.mat-paginator-navigation-next .mat-paginator-icon {
-  /* Flecha siguiente */
-}
-.mat-paginator-range-actions .mat-mdc-button {
-  /* Botones de navegaciÛn */
-}
-
+/* M√≥vil: cada fila pasa a ser una ficha con foto, nombre y detalle */
 @media (max-width: 700px) {
+  :host {
+    scroll-margin-top: 60px;
+  }
+
   .wine-table-container {
-    padding: 10px 2px 10px 2px;
+    padding: 4px 0 0;
+    overflow: hidden;
   }
-  .wine-table th, .wine-table td {
-    padding: 10px 4px;
-    font-size: 0.98rem;
+
+  /* thead y tbody los crea MatTable, por eso necesitan ::ng-deep */
+  .wine-table,
+  :host ::ng-deep .wine-table tbody {
+    display: block;
   }
+
+  /* Oculta a la vista, disponible para lectores de pantalla */
+  :host ::ng-deep .wine-table thead {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .wine-table .wine-row {
+    display: grid;
+    grid-template-columns: 54px auto 1fr;
+    grid-template-areas:
+      'image name name'
+      'image year bottles';
+    column-gap: 14px;
+    row-gap: 4px;
+    height: auto;
+    padding: 12px 14px;
+    border-bottom: 1px solid #e6e3ec;
+  }
+
+  .wine-table .wine-row:nth-child(even) {
+    background: #f8f8fc;
+  }
+
+  .wine-table .wine-row:active {
+    background: #ece6f3;
+  }
+
+  .wine-table .wine-row td {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+  }
+
+  .wine-table td.cdk-column-image {
+    grid-area: image;
+    align-self: center;
+  }
+
+  .wine-table td.cdk-column-name {
+    grid-area: name;
+    align-self: end;
+    min-width: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #22223b;
+    overflow-wrap: anywhere;
+  }
+
+  .wine-table td.cdk-column-year,
+  .wine-table td.cdk-column-bottles {
+    align-self: start;
+    font-size: 0.9375rem;
+    color: #5a5668;
+  }
+
+  .wine-table td.cdk-column-year {
+    grid-area: year;
+  }
+
+  .wine-table td.cdk-column-bottles {
+    grid-area: bottles;
+  }
+
+  .bottles-unit {
+    display: inline;
+  }
+
   .wine-thumbnail {
-    width: 38px;
-    height: 38px;
+    width: 54px;
+    height: 72px;
   }
-  .page-title {
-    font-size: 1.5rem;
+
+  .paginator-container {
+    margin-top: 0;
+    border-radius: 0;
   }
-  .page-subtitle {
-    font-size: 1rem;
+
+  .paginator-container mat-paginator {
+    width: 100%;
+  }
+
+  :host ::ng-deep .mat-mdc-paginator-container {
+    justify-content: center;
+    padding: 4px;
+  }
+
+  :host ::ng-deep .mat-mdc-paginator-range-actions {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  :host ::ng-deep .mat-mdc-paginator-range-label {
+    margin: 0 8px;
+    white-space: nowrap;
   }
 }
