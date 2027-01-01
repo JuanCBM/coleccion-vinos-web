@@ -1,0 +1,51 @@
+<h1>Tu selección</h1>
+
+@if (selection.items().length) {
+  <div class="columns">
+    <div>
+      <ul>
+        @for (item of selection.items(); track item.wine.slug) {
+          <li>
+            <a [routerLink]="['/vino', item.wine.slug]">
+              <img [src]="photoUrl(item.wine.photos[0], 'thumb')" width="180" height="240" alt="" />
+              <span>{{ fullName(item.wine) }}</span>
+            </a>
+            <div class="stepper" role="group" [attr.aria-label]="'Botellas de ' + fullName(item.wine)">
+              <button
+                type="button"
+                [attr.aria-label]="item.quantity === 1 ? 'Quitar de la selección' : 'Una menos'"
+                (click)="selection.set(item.wine, item.quantity - 1)"
+              >−</button>
+              <span aria-live="polite">{{ item.quantity }}</span>
+              <button
+                type="button"
+                aria-label="Una más"
+                [disabled]="item.quantity >= item.wine.bottles"
+                (click)="selection.set(item.wine, item.quantity + 1)"
+              >+</button>
+            </div>
+          </li>
+        }
+      </ul>
+      <p class="total">
+        <span>{{ bottleCount(selection.totalBottles()) }} en total</span>
+        <button type="button" class="text-button" (click)="selection.clear()">Vaciar selección</button>
+      </p>
+    </div>
+
+    <section aria-labelledby="pedir">
+      <h2 id="pedir">Pide precio</h2>
+      <p>Abre tu correo con el mensaje ya escrito. Puedes cambiarlo antes de enviarlo.</p>
+      <a class="button" [href]="selection.mailto()">Escribir el correo</a>
+
+      <h3>Si no se abre tu correo</h3>
+      <p>Copia el mensaje y envíalo a <strong>{{ email }}</strong>.</p>
+      <textarea #message readonly rows="9" aria-label="Mensaje" [value]="selection.message()"></textarea>
+      <button type="button" class="button quiet" (click)="copy(message)">{{ copied() ? 'Mensaje copiado' : 'Copiar mensaje' }}</button>
+      <p class="pickup">La recogida es en Madrid o Valladolid, según el número de botellas.</p>
+    </section>
+  </div>
+} @else {
+  <p class="empty">Aún no has elegido ninguna botella. Pulsa «Me interesa» en los vinos que quieras consultar.</p>
+  <a class="button" routerLink="/">Ver los vinos</a>
+}

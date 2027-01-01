@@ -1,0 +1,94 @@
+@if (wine(); as wine) {
+  <article>
+    <a class="back" routerLink="/">Todos los vinos</a>
+
+    <div class="photos">
+      <div #strip class="strip" tabindex="0" role="group" aria-label="Fotos" (scroll)="onScroll($event)">
+        @for (photo of wine.photos; track photo) {
+          <button type="button" (click)="openZoom($index)" [attr.aria-label]="'Ampliar foto ' + ($index + 1)">
+            <img
+              [src]="photoUrl(photo, 'full')"
+              [srcset]="photoUrl(photo, 'card') + ' 600w, ' + photoUrl(photo, 'full') + ' 1200w'"
+              sizes="(max-width: 900px) 100vw, 560px"
+              width="1200"
+              height="1600"
+              [attr.loading]="$first ? 'eager' : 'lazy'"
+              [alt]="fullName(wine) + ', foto ' + ($index + 1)"
+            />
+          </button>
+        }
+      </div>
+      @if (wine.photos.length > 1) {
+        <div class="thumbs">
+          @for (photo of wine.photos; track photo) {
+            <button
+              type="button"
+              [attr.aria-label]="'Ver foto ' + ($index + 1)"
+              [attr.aria-current]="index() === $index"
+              (click)="show($index)"
+            >
+              <img [src]="photoUrl(photo, 'thumb')" width="180" height="240" alt="" />
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="info">
+      <h1>
+        {{ wine.name }}
+        @if (wine.year) {
+          <span class="year">{{ wine.year }}</span>
+        }
+      </h1>
+
+      <dl>
+        @if (wine.winery) {
+          <div><dt>Bodega</dt><dd>{{ wine.winery }}</dd></div>
+        }
+        <div><dt>Zona</dt><dd>{{ wine.region }}</dd></div>
+        @if (wine.aging) {
+          <div><dt>Crianza</dt><dd>{{ wine.aging }}</dd></div>
+        }
+        <div><dt>Formato</dt><dd>{{ wine.format }}</dd></div>
+        <div><dt>Disponibles</dt><dd>{{ bottleCount(wine.bottles) }}</dd></div>
+        @if (wine.condition) {
+          <div><dt>Estado</dt><dd>{{ wine.condition }}</dd></div>
+        }
+      </dl>
+
+      <div class="buy">
+        <p class="price">Precio a consultar</p>
+        @if (quantity()) {
+          <div class="stepper" role="group" aria-label="Botellas en tu selección">
+            <button type="button" aria-label="Una menos" (click)="selection.set(wine, quantity() - 1)">−</button>
+            <span aria-live="polite">{{ bottleCount(quantity()) }}</span>
+            <button type="button" aria-label="Una más" [disabled]="quantity() >= wine.bottles" (click)="selection.set(wine, quantity() + 1)">+</button>
+          </div>
+          <a class="button" routerLink="/seleccion">Ver selección y pedir precio</a>
+        } @else {
+          <button type="button" class="button" (click)="selection.set(wine, 1)">Me interesa</button>
+        }
+        <button type="button" class="text-button" (click)="share()">{{ shared() ? 'Enlace copiado' : 'Compartir' }}</button>
+      </div>
+
+      <p class="note">
+        Las fotos son de las botellas reales. Si quieres ver el nivel, la cápsula o el corcho de una en concreto, pídelo al consultar.
+      </p>
+    </div>
+  </article>
+
+  <section aria-labelledby="otros">
+    <h2 id="otros">También te puede interesar</h2>
+    <ul>
+      @for (other of related(); track other.slug) {
+        <li><app-card [wine]="other" /></li>
+      }
+    </ul>
+  </section>
+
+  <dialog #zoom aria-label="Foto ampliada" (click)="zoom.close()">
+    <button type="button" class="close">Cerrar</button>
+    <img [src]="photoUrl(wine.photos[index()] || wine.photos[0], 'full')" [alt]="fullName(wine)" />
+  </dialog>
+}

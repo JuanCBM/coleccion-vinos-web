@@ -12,6 +12,16 @@ npm start
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Wine data
+
+Edit `src/assets/data/wines.csv`, one line per wine, and put its photos in `src/assets/images`.
+
+- `bottles`: bottles available. To retire a wine, delete its line.
+- `region`, `aging`, `winery`, `format`, `condition`: shown on the wine page. Only `region` is required.
+- `featured`: position in "Botellas destacadas", or empty.
+
+The build stops if a photo is missing. The contact email is in `src/app/core/selection.service.ts`.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

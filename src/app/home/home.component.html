@@ -1,0 +1,102 @@
+<section class="hero on-glass">
+  <div class="intro">
+    <h1>Vinos de colección, de 1972 a 2021</h1>
+    <p>
+      {{ total }} botellas de una bodega particular, a la venta. Elige las que te interesen y pide precio por correo.
+    </p>
+    <div class="actions">
+      <button type="button" class="button" (click)="goTo('catalogo')">Ver los vinos</button>
+      <button type="button" class="text-button" (click)="goTo('como-comprar')">Cómo comprar</button>
+    </div>
+  </div>
+  <app-rack [visible]="visible()" />
+</section>
+
+<section class="featured" aria-labelledby="destacados">
+  <h2 id="destacados">Botellas destacadas</h2>
+  <ul>
+    @for (wine of featured; track wine.slug) {
+      <li><app-card [wine]="wine" /></li>
+    }
+  </ul>
+</section>
+
+<section class="catalogue" aria-labelledby="catalogo">
+  <h2 id="catalogo">Todos los vinos</h2>
+
+  <div class="tools" role="search">
+    <label class="search">
+      <span class="visually-hidden">Buscar</span>
+      <input
+        type="search"
+        placeholder="Busca por vino, bodega o añada"
+        autocomplete="off"
+        enterkeyhint="search"
+        [value]="filters().text"
+        (input)="update({ text: $any($event.target).value })"
+      />
+    </label>
+
+    <div class="zones" role="group" aria-label="Zona">
+      @for (zone of zones; track zone) {
+        <button type="button" [class]="zoneClass[zone]" [attr.aria-pressed]="filters().zone === zone" (click)="toggleZone(zone)">
+          {{ zone }}
+        </button>
+      }
+    </div>
+
+    <label class="select">
+      <span class="visually-hidden">Crianza</span>
+      <select [value]="filters().aging" (change)="update({ aging: $any($event.target).value })">
+        <option value="" [selected]="!filters().aging">Cualquier crianza</option>
+        @for (aging of agings; track aging) {
+          <option [value]="aging" [selected]="filters().aging === aging">{{ aging }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="select">
+      <span class="visually-hidden">Orden</span>
+      <select (change)="setSort($any($event.target).value)">
+        @for (sort of sorts; track sort[0]) {
+          <option [value]="sort[0]" [selected]="filters().sort === sort[0]">{{ sort[1] }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  <p class="result">
+    <span aria-live="polite">{{ wines().length }} {{ wines().length === 1 ? 'vino' : 'vinos' }}, {{ bottleCount(bottles()) }}</span>
+    @if (isFiltered()) {
+      <button type="button" class="text-button" (click)="clear()">Quitar filtros</button>
+    }
+  </p>
+
+  @if (wines().length) {
+    <ul class="grid">
+      @for (wine of wines(); track wine.slug) {
+        <li><app-card [wine]="wine" /></li>
+      }
+    </ul>
+  } @else {
+    <p class="empty">Ningún vino coincide con la búsqueda. Prueba con la bodega, por ejemplo «Muga», o con una añada, como «2004».</p>
+  }
+</section>
+
+<section class="how" aria-labelledby="como-comprar">
+  <h2 id="como-comprar">Cómo comprar</h2>
+  <ol>
+    <li>
+      <h3>Elige tus botellas</h3>
+      <p>Pulsa «Me interesa» en cada vino. En su ficha puedes ver todas las fotos y elegir cuántas quieres.</p>
+    </li>
+    <li>
+      <h3>Pide precio</h3>
+      <p>Tu selección prepara un correo con la lista. Lo revisas y lo envías desde tu cuenta.</p>
+    </li>
+    <li>
+      <h3>Recógelas</h3>
+      <p>En Madrid o Valladolid, según el número de botellas. Lo acordamos por correo.</p>
+    </li>
+  </ol>
+</section>

@@ -1,25 +1,163 @@
+@font-face {
+  font-family: 'Piazzolla';
+  src: url('../node_modules/@fontsource-variable/piazzolla/files/piazzolla-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  src: url('../node_modules/@fontsource/alegreya-sans/files/alegreya-sans-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  src: url('../node_modules/@fontsource/alegreya-sans/files/alegreya-sans-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  src: url('../node_modules/@fontsource/alegreya-sans/files/alegreya-sans-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Verde de botella, lacre de cápsula y oro de malla: los colores de la propia colección */
+:root {
+  --glass: #123c31;
+  --glass-deep: #0d2e26;
+  --on-glass: #eef4ee;
+  --on-glass-soft: #b9cdc2;
+  --capsule: #b4242f;
+  --capsule-dark: #931a25;
+  --paper: #ffffff;
+  --page: #edf1ed;
+  --ink: #14231d;
+  --soft: #4b5d54;
+  --line: #c3cec6;
+
+  --zone-ribera: #e5545a;
+  --zone-rioja: #e6b94f;
+  --zone-toro: #8fbfd6;
+  --zone-other: #dfe8e1;
+
+  --display: 'Piazzolla', 'Georgia', serif;
+  --body: 'Alegreya Sans', 'Segoe UI', sans-serif;
+  --bar: 56px;
+  --gutter: max(16px, env(safe-area-inset-left), calc((100vw - 1240px) / 2));
+}
+
+@media (min-width: 701px) {
+  :root {
+    --gutter: max(32px, calc((100vw - 1240px) / 2));
+  }
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--bar) + 16px);
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
-  background: linear-gradient(120deg, #f8f6fc 0%, #f3e9f7 100%);
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.5;
 }
 
-/* Visor de imágenes a pantalla completa en móvil (vertical y horizontal) */
-@media (max-width: 700px), (max-height: 500px) {
-  .cdk-overlay-pane.image-slider-panel {
-    width: 100vw !important;
-    max-width: 100vw !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-  }
-
-  .image-slider-panel .mat-mdc-dialog-surface {
-    border-radius: 0;
-  }
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
 }
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--capsule);
+  outline-offset: 2px;
+}
+
+.on-glass :focus-visible {
+  outline-color: #fff;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 8px 22px;
+  border: 2px solid var(--capsule);
+  border-radius: 4px;
+  background: var(--capsule);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--capsule-dark);
+  border-color: var(--capsule-dark);
+}
+
+.button.quiet {
+  background: transparent;
+  border-color: var(--glass);
+  color: var(--glass);
+}
+
+.button.quiet:hover {
+  background: var(--glass);
+  color: #fff;
+}
+
+.text-button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--capsule);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.zone-ribera { --zone: var(--zone-ribera); }
+.zone-rioja { --zone: var(--zone-rioja); }
+.zone-toro { --zone: var(--zone-toro); }
+.zone-other { --zone: var(--zone-other); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
