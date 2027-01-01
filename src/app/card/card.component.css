@@ -1,0 +1,84 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--line);
+}
+
+.year {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+
+h3 {
+  margin-top: 4px;
+  font-family: var(--body);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+.link:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+p {
+  margin: 2px 0 0;
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 1rem;
+}
+
+.foot button {
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 1.5px solid var(--glass);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--glass);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.foot button:hover,
+.foot button.chosen {
+  background: var(--glass);
+  color: #fff;
+}
+
+@media (max-width: 480px) {
+  .foot button {
+    flex: 1 0 100%;
+  }
+}

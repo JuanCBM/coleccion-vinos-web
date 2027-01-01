@@ -1,0 +1,138 @@
+:host {
+  display: block;
+  padding: 32px var(--gutter) 56px;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.6rem + 1.8vw, 3rem);
+}
+
+.columns {
+  display: grid;
+  gap: 36px 64px;
+  margin-top: 20px;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+li a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  color: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+li a:hover span {
+  text-decoration: underline;
+}
+
+li img {
+  flex: none;
+  width: 54px;
+  height: 72px;
+  object-fit: cover;
+}
+
+.stepper {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  border: 2px solid var(--glass);
+  border-radius: 4px;
+}
+
+.stepper button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.stepper span {
+  min-width: 1.5em;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 20px;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+
+section p {
+  margin: 8px 0 16px;
+}
+
+section h3 {
+  margin-top: 32px;
+  font-size: 1.25rem;
+}
+
+strong {
+  overflow-wrap: anywhere;
+}
+
+textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1.5px solid var(--soft);
+  border-radius: 4px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+section .pickup {
+  margin: 20px 0 0;
+  color: var(--soft);
+}
+
+.empty {
+  max-width: 32em;
+  margin: 14px 0 24px;
+  font-size: 1.25rem;
+}
+
+@media (min-width: 901px) {
+  .columns {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}

@@ -43,3 +43,6 @@ coverage/
 
 # Imágenes generadas por scripts/optimize-images.mjs
 /src/assets/images-web/
+
+# Datos generados por scripts/build-data.mjs
+/src/generated/

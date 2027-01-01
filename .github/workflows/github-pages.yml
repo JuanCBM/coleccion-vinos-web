@@ -30,9 +30,6 @@ jobs:
       - name: Build
         run: npm run build:gh-pages
 
-      - name: Add .nojekyll file
-        run: node -e "require('fs').writeFileSync('dist/coleccion-vinos-web/browser/.nojekyll', '')"
-
       - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
