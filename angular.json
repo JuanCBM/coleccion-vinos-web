@@ -26,7 +26,12 @@
                 "glob": "**/*",
                 "input": "public"
               },
-              "src/assets",
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "ignore": ["images/**"],
+                "output": "assets"
+              },
               "src/404.html"
             ],
             "styles": [

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTableModule, MatTable, MatTableDataSource } from '@angular/material/table';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -33,7 +33,8 @@ export class WineTableComponent implements OnInit, AfterViewInit {
 
   constructor(
     private wineService: WineService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private host: ElementRef<HTMLElement>
   ) {}
 
   ngOnInit(): void {
@@ -58,12 +59,18 @@ export class WineTableComponent implements OnInit, AfterViewInit {
     });
   }
 
+  scrollToTop(): void {
+    this.host.nativeElement.scrollIntoView({ block: 'start' });
+  }
+
   openImageSlider(wine: Wine): void {
     if (wine.images && wine.images.length > 0) {
       this.dialog.open(ImageSliderComponent, {
         width: '800px',
+        maxWidth: '95vw',
+        panelClass: 'image-slider-panel',
         data: {
-          wineName: wine.name + ' ('+wine.year+')',
+          wineName: wine.year ? `${wine.name} (${wine.year})` : wine.name,
           images: wine.images
         } as ImageSliderData
       });
