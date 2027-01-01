@@ -1,13 +1,12 @@
 import { Component, computed, inject, input, linkedSignal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CardComponent } from '../card/card.component';
 import { AGINGS, Filters, NO_FILTERS, SORTS, Sort, applyFilters, filtersFromParams, paramsFromFilters } from '../core/filters';
-import { TOTAL_BOTTLES, WINES, ZONES, ZONE_CLASS, Zone, bottleCount } from '../core/wine';
-import { RackComponent } from '../rack/rack.component';
+import { TOTAL_BOTTLES, WINES, ZONES, Zone, bottleCount, fullName, photoUrl } from '../core/wine';
 
 @Component({
   selector: 'app-home',
-  imports: [RackComponent, CardComponent],
+  imports: [RouterLink, CardComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })
@@ -22,20 +21,23 @@ export class HomeComponent {
     filtersFromParams({ buscar: this.buscar(), zona: this.zona(), tipo: this.tipo(), orden: this.orden() }),
   );
   readonly wines = computed(() => applyFilters(WINES, this.filters()));
-  readonly visible = computed(() => new Set(this.wines().map((wine) => wine.slug)));
   readonly bottles = computed(() => this.wines().reduce((sum, wine) => sum + wine.bottles, 0));
   readonly isFiltered = computed(() => {
     const { text, zone, aging } = this.filters();
     return !!(text.trim() || zone || aging);
   });
 
-  readonly featured = WINES.filter((wine) => wine.featured).sort((a, b) => a.featured! - b.featured!);
+  /** El primer destacado ocupa la portada; los demás, la fila de destacadas */
+  private readonly highlights = WINES.filter((wine) => wine.featured).sort((a, b) => a.featured! - b.featured!);
+  readonly cover = this.highlights[0] ?? WINES[0];
+  readonly featured = this.highlights.slice(1);
   readonly total = TOTAL_BOTTLES;
   readonly zones = ZONES;
-  readonly zoneClass = ZONE_CLASS;
   readonly agings = AGINGS;
   readonly sorts = Object.entries(SORTS) as [Sort, string][];
   readonly bottleCount = bottleCount;
+  readonly photoUrl = photoUrl;
+  readonly fullName = fullName;
 
   private readonly router = inject(Router);
 

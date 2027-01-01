@@ -40,11 +40,6 @@
   --soft: #4b5d54;
   --line: #c3cec6;
 
-  --zone-ribera: #e5545a;
-  --zone-rioja: #e6b94f;
-  --zone-toro: #8fbfd6;
-  --zone-other: #dfe8e1;
-
   --display: 'Piazzolla', 'Georgia', serif;
   --body: 'Alegreya Sans', 'Segoe UI', sans-serif;
   --bar: 56px;
@@ -147,10 +142,6 @@ img {
   cursor: pointer;
 }
 
-.zone-ribera { --zone: var(--zone-ribera); }
-.zone-rioja { --zone: var(--zone-rioja); }
-.zone-toro { --zone: var(--zone-toro); }
-.zone-other { --zone: var(--zone-other); }
 
 .visually-hidden {
   position: absolute;
