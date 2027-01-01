@@ -9,18 +9,6 @@
       <button type="button" class="text-button" (click)="goTo('como-comprar')">Cómo comprar</button>
     </div>
   </div>
-  <a class="cover" [routerLink]="['/vino', cover.slug]">
-    <img
-      [src]="photoUrl(cover.photos[0], 'full')"
-      [srcset]="photoUrl(cover.photos[0], 'card') + ' 600w, ' + photoUrl(cover.photos[0], 'full') + ' 1200w'"
-      sizes="(max-width: 700px) 100vw, 50vw"
-      width="1200"
-      height="1600"
-      fetchpriority="high"
-      alt=""
-    />
-    <span>{{ fullName(cover) }}</span>
-  </a>
 </section>
 
 <section class="featured" aria-labelledby="destacados">

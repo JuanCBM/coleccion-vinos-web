@@ -1,12 +1,12 @@
 import { Component, computed, inject, input, linkedSignal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { CardComponent } from '../card/card.component';
 import { AGINGS, Filters, NO_FILTERS, SORTS, Sort, applyFilters, filtersFromParams, paramsFromFilters } from '../core/filters';
-import { TOTAL_BOTTLES, WINES, ZONES, Zone, bottleCount, fullName, photoUrl } from '../core/wine';
+import { TOTAL_BOTTLES, WINES, ZONES, Zone, bottleCount } from '../core/wine';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, CardComponent],
+  imports: [CardComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })
@@ -27,17 +27,12 @@ export class HomeComponent {
     return !!(text.trim() || zone || aging);
   });
 
-  /** El primer destacado ocupa la portada; los demás, la fila de destacadas */
-  private readonly highlights = WINES.filter((wine) => wine.featured).sort((a, b) => a.featured! - b.featured!);
-  readonly cover = this.highlights[0] ?? WINES[0];
-  readonly featured = this.highlights.slice(1);
+  readonly featured = WINES.filter((wine) => wine.featured).sort((a, b) => a.featured! - b.featured!);
   readonly total = TOTAL_BOTTLES;
   readonly zones = ZONES;
   readonly agings = AGINGS;
   readonly sorts = Object.entries(SORTS) as [Sort, string][];
   readonly bottleCount = bottleCount;
-  readonly photoUrl = photoUrl;
-  readonly fullName = fullName;
 
   private readonly router = inject(Router);
 
