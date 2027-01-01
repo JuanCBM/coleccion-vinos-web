@@ -1,9 +1,43 @@
 .hero {
   display: grid;
-  gap: 28px;
-  padding: 28px var(--gutter) 20px;
   background: var(--glass);
   color: var(--on-glass);
+}
+
+.intro {
+  padding: 28px var(--gutter);
+}
+
+/* Recorte centrado en la etiqueta */
+.cover {
+  position: relative;
+  display: block;
+  min-height: 0;
+  color: #fff;
+  text-decoration: none;
+}
+
+.cover img {
+  width: 100%;
+  height: 56vh;
+  height: 56svh;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.cover span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 10px 16px 10px var(--gutter);
+  background: var(--glass);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cover:focus-visible {
+  outline-offset: -5px;
 }
 
 h1 {
@@ -100,24 +134,13 @@ ol {
 .zones button {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   min-height: 44px;
-  padding: 4px 14px 4px 10px;
+  padding: 4px 16px;
   border: 1.5px solid var(--soft);
   border-radius: 22px;
   background: transparent;
   font-weight: 500;
   cursor: pointer;
-}
-
-/* El mismo círculo que en el botellero, como leyenda */
-.zones button::before {
-  content: '';
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--zone);
-  box-shadow: 0 0 0 1px rgb(20 35 29 / 0.35);
 }
 
 .zones button[aria-pressed='true'] {
@@ -196,9 +219,23 @@ ol {
 
 @media (min-width: 701px) {
   .hero {
-    gap: 40px;
-    padding-top: 48px;
-    padding-bottom: 28px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: min(600px, calc(100vh - var(--bar)));
+  }
+
+  .intro {
+    align-self: center;
+    padding: 48px 40px 48px var(--gutter);
+  }
+
+  .cover img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+
+  .cover span {
+    padding-left: 16px;
   }
 
   section:not(.hero) {

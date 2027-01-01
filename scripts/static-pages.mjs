@@ -24,9 +24,9 @@ async function write(route, content) {
 }
 
 for (const wine of wines) {
-  const title = escape(`${wine.name}${wine.year ? ` ${wine.year}` : ''} | Colección privada de vinos`);
+  const title = escape(`${wine.name}${wine.year ? ` ${wine.year}` : ''} | Vinoteca 72`);
   const stock = wine.bottles === 1 ? '1 botella disponible' : `${wine.bottles} botellas disponibles`;
-  const description = escape(`${[wine.winery, wine.region].filter(Boolean).join(', ')}. ${stock}. Fotos reales y precio a consultar.`);
+  const description = escape(`${[wine.winery, wine.region].filter(Boolean).join(', ')}. ${stock}. Conservado en vinoteca profesional. Precio a consultar.`);
   const url = `${site}vino/${wine.slug}/`;
 
   let page = replaceOnce(html, /<title>.*?<\/title>/, `<title>${title}</title>`);

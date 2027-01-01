@@ -2,14 +2,25 @@
   <div class="intro">
     <h1>Vinos de colección, de 1972 a 2021</h1>
     <p>
-      {{ total }} botellas de una bodega particular, a la venta. Elige las que te interesen y pide precio por correo.
+      {{ total }} botellas de una colección particular, conservadas en vinoteca profesional. Elige las que te interesen y pide precio por correo.
     </p>
     <div class="actions">
       <button type="button" class="button" (click)="goTo('catalogo')">Ver los vinos</button>
       <button type="button" class="text-button" (click)="goTo('como-comprar')">Cómo comprar</button>
     </div>
   </div>
-  <app-rack [visible]="visible()" />
+  <a class="cover" [routerLink]="['/vino', cover.slug]">
+    <img
+      [src]="photoUrl(cover.photos[0], 'full')"
+      [srcset]="photoUrl(cover.photos[0], 'card') + ' 600w, ' + photoUrl(cover.photos[0], 'full') + ' 1200w'"
+      sizes="(max-width: 700px) 100vw, 50vw"
+      width="1200"
+      height="1600"
+      fetchpriority="high"
+      alt=""
+    />
+    <span>{{ fullName(cover) }}</span>
+  </a>
 </section>
 
 <section class="featured" aria-labelledby="destacados">
@@ -39,7 +50,7 @@
 
     <div class="zones" role="group" aria-label="Zona">
       @for (zone of zones; track zone) {
-        <button type="button" [class]="zoneClass[zone]" [attr.aria-pressed]="filters().zone === zone" (click)="toggleZone(zone)">
+        <button type="button" [attr.aria-pressed]="filters().zone === zone" (click)="toggleZone(zone)">
           {{ zone }}
         </button>
       }

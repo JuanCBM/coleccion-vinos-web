@@ -43,10 +43,25 @@
 }
 
 .brand {
+  gap: 10px;
   font-family: var(--display);
-  font-size: 1.0625rem;
-  font-weight: 650;
-  line-height: 1.1;
+  font-size: 1.5rem;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+.brand svg {
+  fill: #d9434a;
+}
+
+.brand .ring {
+  fill: none;
+  stroke: var(--glass);
+  stroke-opacity: 0.45;
+  stroke-width: 2.5;
 }
 
 .selection {
@@ -93,4 +108,20 @@ footer {
 
 footer p {
   margin: 0;
+}
+
+@media (max-width: 360px) {
+  .bar {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: 1.25rem;
+  }
+
+  .brand svg {
+    width: 26px;
+    height: 26px;
+  }
 }

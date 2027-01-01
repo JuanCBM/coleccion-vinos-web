@@ -26,16 +26,9 @@ export const fullName = (wine: Wine): string => (wine.year ? `${wine.name} ${win
 
 export const bottleCount = (count: number): string => `${count} ${count === 1 ? 'botella' : 'botellas'}`;
 
-/** Las zonas con pocos vinos se agrupan para el filtro y el botellero */
+/** Las zonas con pocos vinos se agrupan para el filtro */
 export const ZONES = ['Ribera del Duero', 'Rioja', 'Toro', 'Otras zonas'] as const;
 export type Zone = (typeof ZONES)[number];
 
 export const zoneOf = (wine: Wine): Zone =>
   ZONES.find((zone) => zone === wine.region) ?? 'Otras zonas';
-
-export const ZONE_CLASS: Record<Zone, string> = {
-  'Ribera del Duero': 'zone-ribera',
-  Rioja: 'zone-rioja',
-  Toro: 'zone-toro',
-  'Otras zonas': 'zone-other',
-};

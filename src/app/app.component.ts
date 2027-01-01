@@ -10,7 +10,13 @@ import { SelectionService } from './core/selection.service';
   template: `
     <a class="skip" href="#contenido" (click)="skip($event)">Ir al contenido</a>
     <header class="bar">
-      <a class="brand" routerLink="/">Colección privada de vinos</a>
+      <a class="brand" routerLink="/" aria-label="Vinoteca 72, ir al inicio" (click)="toTop()">
+        <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" />
+          <circle cx="20" cy="20" r="12.5" class="ring" />
+        </svg>
+        Vinoteca 72
+      </a>
       <a class="selection" routerLink="/seleccion">
         Tu selección
         <span class="count" [class.filled]="selection.totalBottles()">{{ selection.totalBottles() }}</span>
@@ -19,7 +25,7 @@ import { SelectionService } from './core/selection.service';
     <main id="contenido" tabindex="-1"><router-outlet /></main>
     <footer>
       <p>Venta entre particulares, solo para mayores de 18 años. Bebe con moderación.</p>
-      <p>© 2025-2027 Colección privada de vinos</p>
+      <p>© 2025-2027 Vinoteca 72, colección privada de vinos</p>
     </footer>
   `,
   styleUrl: './app.component.css',
@@ -44,6 +50,11 @@ export class AppComponent {
         if (event.anchor || (samePage && !event.position)) return;
         afterNextRender(() => scroller.scrollToPosition(event.position ?? [0, 0]), { injector });
       });
+  }
+
+  /** En la propia portada el enlace no navega: al menos sube al principio */
+  toTop(): void {
+    window.scrollTo(0, 0);
   }
 
   skip(event: Event): void {

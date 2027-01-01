@@ -46,7 +46,7 @@ export class WineComponent {
       this.shared.set(false);
       this.strip()?.nativeElement.scrollTo({ left: 0, behavior: 'instant' });
       if (wine) {
-        title.setTitle(`${fullName(wine)} | Colección privada de vinos`);
+        title.setTitle(`${fullName(wine)} | Vinoteca 72`);
       } else {
         void router.navigate(['/'], { replaceUrl: true });
       }
